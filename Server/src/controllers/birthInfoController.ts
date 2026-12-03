@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import BirthInfo from '../models/BirthInfo';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export const analyzeBirthInfo = async (req: Request, res: Response) => {
   try {
@@ -16,7 +16,7 @@ export const analyzeBirthInfo = async (req: Request, res: Response) => {
     }
     
     // Generate unique ID
-    const birth_id = uuidv4();
+    const birth_id = randomUUID();
     
     // Prepare request for Kundali API
     const kundaliRequest = {
