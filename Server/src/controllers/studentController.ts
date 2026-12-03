@@ -4,6 +4,7 @@ import multer from 'multer';
 import path from 'path';
 import axios from 'axios';
 import fs from 'fs';
+import os from 'os';
 import FormData from 'form-data';
 
 
@@ -15,8 +16,20 @@ const careerApiUrl = (path: string) => new URL(path, `${CAREER_API_BASE_URL.repl
 /* =========================
    Multer Config (CV Upload)
 ========================= */
+// Vercel functions have a read-only filesystem except for the OS temp dir
+const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'uploads', 'cvs')
+  : 'uploads/cvs';
+
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, 'uploads/cvs/'),
+  destination: (_req, _file, cb) => {
+    try {
+      fs.mkdirSync(uploadDir, { recursive: true });
+      cb(null, uploadDir);
+    } catch (err) {
+      cb(err as Error, uploadDir);
+    }
+  },
   filename: (_req, file, cb) => {
     const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
     cb(null, `cv-${unique}${path.extname(file.originalname)}`);
@@ -34,11 +47,6 @@ export const upload = multer({
   fileFilter,
   limits: { fileSize: 5 * 1024 * 1024 }
 });
-const uploadDir = 'uploads/cvs';
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-  console.log('📁 Created uploads directory:', uploadDir);
-}
 /* =========================
    STAGE 1 — School Student
 ========================= */

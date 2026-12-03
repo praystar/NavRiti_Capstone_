@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
@@ -56,7 +55,13 @@
     "market_api": {
       "root": "models/market_api",
       "framework": "fastapi",
-      "entrypoint": "main.py"
+      "entrypoint": "main.py",
+      "rewrites": [
+        {
+          "source": "/market/:path(.*)?",
+          "destination": "/:path"
+        }
+      ]
     },
     "parental_api": {
       "root": "models/parental_api",

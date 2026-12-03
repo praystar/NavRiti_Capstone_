@@ -30,7 +30,16 @@ try:
     model = joblib.load(MODEL_PATH)
     preprocessor = joblib.load(PREPROCESSOR_PATH)
 except Exception as e:
-    print(f"Warning: ML artifacts could not be loaded: {e}")
+    # Artifacts are not committed, so train in memory from the bundled CSV
+    print(f"ML artifacts not found ({e}); training model from dataset")
+    from sklearn.ensemble import RandomForestRegressor
+    from train_and_predict_rf import FEATURE_COLS, TARGET_COL, build_preprocessor
+
+    _train_df = pd.read_csv(DATA_PATH)
+    preprocessor = build_preprocessor(FEATURE_COLS)
+    _X = preprocessor.fit_transform(_train_df[FEATURE_COLS])
+    model = RandomForestRegressor(n_estimators=100, random_state=42, n_jobs=-1)
+    model.fit(_X, _train_df[TARGET_COL].astype(float))
 
 # ---------- Load careers ----------
 careers_df = (
