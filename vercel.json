@@ -15,6 +15,7 @@
       "root": "Server",
       "framework": "express",
       "entrypoint": "api/index.ts",
+      "buildCommand": "echo \"Vercel bundles api/index.ts directly\"",
       "bindings": [
         {
           "type": "service",
