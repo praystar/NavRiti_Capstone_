@@ -10,7 +10,7 @@ if not API_KEY:
     raise RuntimeError("GOOGLE_API_KEY not set")
 
 client = genai.Client(api_key=API_KEY)
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 # ============================================================
 # FRONTEND ARRAY → SEMANTIC KEY MAPPING (ADDED)
 # ============================================================

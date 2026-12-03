@@ -69,6 +69,8 @@ const SignupPage = () => {
         setRegisterData({ name: '', email: '', password: '' });
         setVerifyOtpData({ email: '', otp: '' });
         setOtpSent(false);
+        setRedirecting(true);
+        setTimeout(() => navigate('/login', { replace: true }), 1500);
       } else if (key === 'registerOtp') {
         setStatus({ type: 'success', message: 'OTP sent to your email. Please check and verify.' });
         setVerifyOtpData(prev => ({ ...prev, email: registerData.email }));

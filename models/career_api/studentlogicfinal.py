@@ -52,9 +52,9 @@ class NaviRitiCareerPredictor:
     def __init__(self):
         if API_KEY:
             if USING_NEW_API:
-                self.model_name = "gemini-2.5-flash"
+                self.model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
             else:
-                self.model = genai.GenerativeModel("gemini-2.5-flash")
+                self.model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
             self.ai_enabled = True
         else:
             self.ai_enabled = False

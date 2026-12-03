@@ -62,11 +62,15 @@ def recommend(req: RecommendationRequest):
 
 
         # 2️⃣ Gemini explanation (presentation layer)
-        gemini_text = generate_gemini_explanation(
-            bias_scores,
-            domain_scores,
-            final_domains
-        )
+        try:
+            gemini_text = generate_gemini_explanation(
+                bias_scores,
+                domain_scores,
+                final_domains
+            )
+        except Exception as gemini_err:
+            print(f"Gemini explanation failed: {gemini_err}")
+            gemini_text = reason
 
         return {
             "bias_scores": bias_scores,
